@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Dashboard</title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background:#eef2f7;
+            margin:0;
+        }
+
+        .header{
+            text-align:center;
+            padding:25px;
+            background:#1e293b;
+            color:white;
+        }
+
+        .container{
+            width:85%;
+            margin:auto;
+            margin-top:40px;
+        }
+
+        .cards{
+            display:flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px;
+        }
+
+        .card{
+            background:white;
+            width:200px;
+            height:140px;
+            border-radius:12px;
+            box-shadow:0 4px 12px rgba(0,0,0,0.1);
+            display:flex;
+            flex-direction:column;
+            justify-content:center;
+            align-items:center;
+            transition:0.3s;
+        }
+
+        .card:hover{
+            transform: translateY(-5px);
+        }
+
+        .card p{
+            font-size:26px;
+            font-weight:bold;
+            color:#2563eb;
+        }
+
+        .menu{
+            margin-top:30px;
+            display:flex;
+            flex-wrap: wrap;
+            justify-content:center;
+            gap:15px;
+        }
+
+        .menu a{
+            padding:12px 20px;
+            background:#22c55e;
+            color:white;
+            text-decoration:none;
+            border-radius:8px;
+            font-weight:bold;
+        }
+
+        .score-box{
+            text-align:center;
+            margin-top:50px;
+        }
+
+        .score{
+            font-size:60px;
+            color:#2563eb;
+        }
+
+        /* Chat Button */
+        .chat-toggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #22c55e;
+            color: white;
+            padding: 16px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        /* Chatbox */
+        .chatbox {
+            position: fixed;
+            bottom: 80px;
+            right: 20px;
+            width: 320px;
+            height: 420px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        #chatToggle:checked ~ .chatbox {
+            display: flex;
+        }
+
+        .chatbox h4 {
+            background: #1e293b;
+            color: white;
+            margin: 0;
+            padding: 12px;
+            text-align: center;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 10px;
+            overflow-y: auto;
+            background: #f1f5f9;
+        }
+
+        .user {
+            display: flex;
+            justify-content: flex-end;
+            margin: 8px 0;
+        }
+
+        .user span {
+            background: #22c55e;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 15px 15px 0 15px;
+            max-width: 70%;
+        }
+
+        .bot {
+            display: flex;
+            justify-content: flex-start;
+            margin: 8px 0;
+        }
+
+        .bot span {
+            background: white;
+            color: #2563eb;
+            padding: 8px 12px;
+            border-radius: 15px 15px 15px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            max-width: 70%;
+        }
+
+        .chat-input {
+            display: flex;
+            padding: 10px;
+            border-top: 1px solid #ddd;
+            background: white;
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 8px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        .chat-input button {
+            margin-left: 5px;
+            padding: 8px 12px;
+            background: #22c55e;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .chat-input button:hover {
+            background: #16a34a;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="header">
+    <h1>Placement Readiness Dashboard</h1>
+</div>
+
+<div class="container">
+
+    <!-- Cards -->
+    <div class="cards">
+        <div class="card"><h3>Skills</h3><p th:text="${skillCount}"></p></div>
+        <div class="card"><h3>Projects</h3><p th:text="${projectCount}"></p></div>
+        <div class="card"><h3>DSA</h3><p th:text="${dsaCount}"></p></div>
+        <div class="card"><h3>CGPA</h3><p th:text="${cgpa}"></p></div>
+        <div class="card"><h3>Attendance</h3><p th:text="${attendance} + '%'"></p></div>
+    </div>
+
+    <!-- Menu -->
+    <div class="menu">
+        <a th:href="@{/skills}">Skills</a>
+        <a th:href="@{/projects}">Projects</a>
+        <a th:href="@{/dsa}">DSA</a>
+        <a th:href="@{/profile}">Profile</a>
+    </div>
+
+    <!-- Score -->
+    <div class="score-box">
+        <h2>Placement Readiness Score</h2>
+        <div class="score" th:text="${score} + '%'"></div>
+        <p th:text="${status}"></p>
+        <p th:text="${suggestion}"></p>
+    </div>
+
+</div>
+
+<!-- ✅ FIXED CHATBOT -->
+
+<input type="checkbox" id="chatToggle" hidden>
+
+<label for="chatToggle" class="chat-toggle">💬</label>
+
+<div class="chatbox">
+
+    <h4>🤖 Assistant</h4>
+
+    <div class="chat-messages" id="chatMessages">
+
+        <div class="user" th:if="${userMessage != null}">
+            <span th:text="${userMessage}"></span>
+        </div>
+
+        <div class="bot" th:if="${botResponse != null}">
+            <span th:text="${botResponse}"></span>
+        </div>
+
+    </div>
+
+    <form action="/chat" method="post" class="chat-input" onsubmit="clearInput()">
+        <input type="text" name="message" id="messageInput" placeholder="Ask..." required>
+        <button type="submit">Send</button>
+    </form>
+
+</div>
+
+<script>
+function clearInput(){
+    setTimeout(() => {
+        document.getElementById("messageInput").value = "";
+    }, 100);
+}
+
+window.onload = function() {
+    let box = document.getElementById("chatMessages");
+    if(box){
+        box.scrollTop = box.scrollHeight;
+    }
+}
+</script>
+
+</body>
+</html>

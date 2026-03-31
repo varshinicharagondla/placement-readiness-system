@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Student Profile</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #eef2f7;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .profile-box {
+            background: white;
+            padding: 30px;
+            width: 320px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+            text-align: center;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 90%;
+            padding: 8px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            width: 100%;
+            background: #2563eb;
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .success {
+            color: green;
+            margin-top: 10px;
+        }
+
+        a {
+            display: block;
+            margin-top: 15px;
+            text-decoration: none;
+            color: #2563eb;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="profile-box">
+
+    <h2>Academic Profile</h2>
+
+    <form th:action="@{/profile}" th:object="${profile}" method="post">
+
+        <!-- ✅ Username hidden (comes from session ideally) -->
+        <input type="hidden" th:field="*{username}">
+
+        CGPA
+        <input type="number" step="0.01" min="0" max="10"
+               th:field="*{cgpa}" required>
+
+        Attendance (%)
+        <input type="number" min="0" max="100"
+               th:field="*{attendance}" required>
+
+        <button type="submit">Save</button>
+
+    </form>
+
+    <!-- ✅ Success message -->
+    <p class="success" th:if="${success}" th:text="${success}"></p>
+
+    <a href="/">⬅ Back to Dashboard</a>
+
+</div>
+
+</body>
+</html>

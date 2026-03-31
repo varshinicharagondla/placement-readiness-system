@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>DSA Topics</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef2f7;
+            margin: 0;
+        }
+
+        /* Header */
+        .header {
+            background: #1e293b;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .back {
+            position: absolute;
+            left: 20px;
+            top: 20px;
+            text-decoration: none;
+            color: white;
+            background: #3498db;
+            padding: 8px 12px;
+            border-radius: 5px;
+        }
+
+        /* Container */
+        .container {
+            width: 70%;
+            margin: auto;
+            margin-top: 30px;
+        }
+
+        /* Form */
+        .form-box {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+
+        /* Topics grid */
+        .topics {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        select {
+            padding: 8px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            padding: 10px 15px;
+            background: #22c55e;
+            border: none;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #16a34a;
+        }
+
+        /* Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: center;
+        }
+
+        th {
+            background: #1e293b;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background: #f2f2f2;
+        }
+
+        .delete {
+            color: white;
+            background: #ef4444;
+            padding: 6px 10px;
+            border-radius: 4px;
+            text-decoration: none;
+        }
+
+        .delete:hover {
+            background: #dc2626;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="header">
+    <a th:href="@{/}" class="back">← Back</a>
+    <h2>DSA Topics Tracker</h2>
+</div>
+
+<div class="container">
+
+    <!-- Form -->
+    <div class="form-box">
+
+        <form th:action="@{/dsa}" th:object="${dsaTopic}" method="post">
+
+            <h3>Choose Topic</h3>
+
+            <div class="topics">
+                <label><input type="radio" th:field="*{topicName}" value="Arrays"> Arrays</label>
+                <label><input type="radio" th:field="*{topicName}" value="Linked List"> Linked List</label>
+                <label><input type="radio" th:field="*{topicName}" value="Stack"> Stack</label>
+                <label><input type="radio" th:field="*{topicName}" value="Queue"> Queue</label>
+                <label><input type="radio" th:field="*{topicName}" value="Binary Search"> Binary Search</label>
+                <label><input type="radio" th:field="*{topicName}" value="Recursion"> Recursion</label>
+                <label><input type="radio" th:field="*{topicName}" value="Trees"> Trees</label>
+                <label><input type="radio" th:field="*{topicName}" value="Graphs"> Graphs</label>
+            </div>
+
+            <label>Status:</label><br>
+            <select th:field="*{status}" required>
+                <option value="" disabled selected>-- Select Status --</option>
+                <option value="Not Started">Not Started</option>
+                <option value="Learning">Learning</option>
+                <option value="Completed">Completed</option>
+            </select>
+
+            <br><br>
+            <button type="submit">Save</button>
+
+        </form>
+
+    </div>
+
+    <!-- Table -->
+    <h2>All DSA Topics</h2>
+
+    <table>
+        <tr>
+            <th>Topic</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+
+        <tr th:each="d : ${dsaList}">
+            <td th:text="${d.topicName}"></td>
+            <td th:text="${d.status}"></td>
+            <td>
+                <a th:href="@{/dsa/delete/{id}(id=${d.id})}"
+                   class="delete"
+                   onclick="return confirm('Delete this topic?')">
+                   Delete
+                </a>
+            </td>
+        </tr>
+    </table>
+
+</div>
+
+</body>
+</html>

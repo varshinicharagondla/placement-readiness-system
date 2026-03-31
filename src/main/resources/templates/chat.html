@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Help Chatbot</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #eef2f7;
+            text-align: center;
+        }
+
+        .chat-box {
+            width: 400px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+            margin-top: 50px;
+        }
+
+        .msg {
+            text-align: left;
+            margin: 10px 0;
+            padding: 8px;
+            border-radius: 5px;
+        }
+
+        .user {
+            background: #e0f0ff;
+            color: blue;
+        }
+
+        .bot {
+            background: #e6ffe6;
+            color: green;
+        }
+
+        input {
+            width: 70%;
+            padding: 8px;
+            margin-top: 10px;
+        }
+
+        button {
+            padding: 8px 12px;
+        }
+
+        a {
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="chat-box">
+    <h2>💬 Help Chatbot</h2>
+
+    <!-- ✅ Show only if message exists -->
+    <div class="msg user" th:if="${userMessage != null}">
+        <b>You:</b> <span th:text="${userMessage}"></span>
+    </div>
+
+    <div class="msg bot" th:if="${botResponse != null}">
+        <b>Bot:</b> <span th:text="${botResponse}"></span>
+    </div>
+
+    <!-- ✅ Chat Form -->
+    <form action="/chat" method="post">
+        <input type="text" name="message" placeholder="Ask something..." required>
+        <button type="submit">Send</button>
+    </form>
+
+    <br><br>
+
+    <!-- ✅ Back Button -->
+    <a href="/">⬅ Back to Dashboard</a>
+</div>
+
+</body>
+</html>

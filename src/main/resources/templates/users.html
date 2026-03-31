@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+<title>All Users</title>
+
+<style>
+body{
+    font-family: Arial;
+    background:#eef2f7;
+}
+
+table{
+    width:50%;
+    margin:auto;
+    border-collapse:collapse;
+    background:white;
+}
+
+th,td{
+    padding:10px;
+    border:1px solid #ddd;
+    text-align:center;
+}
+
+th{
+    background:#1e293b;
+    color:white;
+}
+
+h2{
+    text-align:center;
+}
+
+.back{
+    display:block;
+    text-align:center;
+    margin:20px;
+}
+</style>
+
+</head>
+
+<body>
+
+<h2>Registered Users</h2>
+
+<a href="/" class="back">⬅ Back to Dashboard</a>
+
+<table>
+
+<tr>
+<th>ID</th>
+<th>Username</th>
+</tr>
+
+<tr th:each="u : ${users}">
+<td th:text="${u.id}"></td>
+<td th:text="${u.username}"></td>
+</tr>
+
+</table>
+
+</body>
+</html>

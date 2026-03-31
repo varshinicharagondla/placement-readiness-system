@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Signup</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #eef2f7;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .signup-box {
+            background: white;
+            padding: 30px;
+            width: 320px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+            text-align: center;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 90%;
+            padding: 8px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            width: 100%;
+            background: #22c55e;
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #16a34a;
+        }
+
+        .error {
+            color: red;
+            margin-top: 10px;
+        }
+
+        a {
+            display: block;
+            margin-top: 15px;
+            text-decoration: none;
+            color: #2563eb;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="signup-box">
+
+    <h2>Student Signup</h2>
+
+    <form th:action="@{/signup}" th:object="${user}" method="post">
+
+        Username
+        <input type="text" th:field="*{username}" required>
+
+        Password
+        <input type="password" th:field="*{password}" required minlength="4">
+
+        <button type="submit">Register</button>
+
+    </form>
+
+    <!-- ✅ Show error -->
+    <p class="error" th:if="${error}" th:text="${error}"></p>
+
+    <a href="/login">Already have account? Login</a>
+
+</div>
+
+</body>
+</html>

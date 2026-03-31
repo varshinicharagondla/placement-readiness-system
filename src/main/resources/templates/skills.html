@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Skills</title>
+	<style>
+	       body {
+	           font-family: Arial;
+	           background: #eef2f7;
+	           margin: 0;
+	       }
+
+	       .header {
+	           background: #1e293b;
+	           color: white;
+	           text-align: center;
+	           padding: 20px;
+	       }
+
+	       .container {
+	           width: 70%;
+	           margin: auto;
+	           margin-top: 30px;
+	       }
+
+	       .form-box {
+	           background: white;
+	           padding: 20px;
+	           border-radius: 8px;
+	           box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+	           margin-bottom: 30px;
+	       }
+
+	       input {
+	           width: 95%;
+	           padding: 10px;
+	           margin: 8px 0;
+	           border: 1px solid #ccc;
+	           border-radius: 5px;
+	       }
+
+	       button {
+	           padding: 10px 15px;
+	           background: #22c55e;
+	           border: none;
+	           color: white;
+	           border-radius: 5px;
+	           cursor: pointer;
+	       }
+
+	       button:hover {
+	           background: #16a34a;
+	       }
+
+	       table {
+	           width: 100%;
+	           border-collapse: collapse;
+	           background: white;
+	           box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+	       }
+
+	       th, td {
+	           padding: 12px;
+	           text-align: center;
+	       }
+
+	       th {
+	           background: #1e293b;
+	           color: white;
+	       }
+
+	       tr:nth-child(even) {
+	           background: #f2f2f2;
+	       }
+
+	       .delete {
+	           color: white;
+	           background: #ef4444;
+	           padding: 6px 10px;
+	           border-radius: 4px;
+	           text-decoration: none;
+	       }
+
+	       .delete:hover {
+	           background: #dc2626;
+	       }
+
+	       .back {
+	           display: inline-block;
+	           margin: 20px;
+	           text-decoration: none;
+	           background: #3498db;
+	           color: white;
+	           padding: 8px 12px;
+	           border-radius: 5px;
+	       }
+	   </style>
+</head>
+
+<body>
+
+<h2>Skills Page</h2>
+
+<!-- ✅ BACK BUTTON -->
+<a th:href="@{/dashboard}">← Back to Dashboard</a>
+
+<br><br>
+
+<form th:action="@{/skills}" th:object="${skill}" method="post">
+
+    <select th:field="*{name}">
+        <option value="" disabled selected>Select Skill</option>
+        <option value="Java">Java</option>
+        <option value="HTML">HTML</option>
+        <option value="CSS">CSS</option>
+    </select>
+
+    <select th:field="*{level}">
+        <option value="" disabled selected>Select Level</option>
+        <option value="Beginner">Beginner</option>
+        <option value="Intermediate">Intermediate</option>
+        <option value="Advanced">Advanced</option>
+    </select>
+
+    <button type="submit">Add</button>
+
+</form>
+
+<hr>
+
+<table border="1">
+    <tr>
+        <th>Skill</th>
+        <th>Level</th>
+        <th>Action</th>
+    </tr>
+
+    <tr th:each="s : ${skillList}">
+        <td th:text="${s.name}"></td>
+        <td th:text="${s.level}"></td>
+        <td>
+            <a th:href="@{/skills/delete/{id}(id=${s.id})}">Delete</a>
+        </td>
+    </tr>
+
+</table>
+
+</body>
+</html>

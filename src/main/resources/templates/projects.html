@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Projects</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #eef2f7;
+            margin: 0;
+        }
+
+        .header {
+            background: #1e293b;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 70%;
+            margin: auto;
+            margin-top: 30px;
+        }
+
+        .form-box {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+
+        input {
+            width: 95%;
+            padding: 10px;
+            margin: 8px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            padding: 10px 15px;
+            background: #22c55e;
+            border: none;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #16a34a;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: center;
+        }
+
+        th {
+            background: #1e293b;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background: #f2f2f2;
+        }
+
+        .delete {
+            color: white;
+            background: #ef4444;
+            padding: 6px 10px;
+            border-radius: 4px;
+            text-decoration: none;
+        }
+
+        .delete:hover {
+            background: #dc2626;
+        }
+
+        .back {
+            display: inline-block;
+            margin: 20px;
+            text-decoration: none;
+            background: #3498db;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="header">
+    <h2>Project Management</h2>
+</div>
+
+<div class="container">
+
+    <a th:href="@{/}" class="back">← Back to Dashboard</a>
+
+    <div class="form-box">
+        <h3>Add Project</h3>
+
+        <form th:action="@{/projects}" th:object="${project}" method="post">
+
+            <label>Project Name:</label>
+            <input type="text" th:field="*{name}" required>
+
+            <label>Description:</label>
+            <input type="text" th:field="*{description}" required>
+
+            <button type="submit">Add Project</button>
+        </form>
+    </div>
+
+    <h3>All Projects</h3>
+
+    <table>
+        <tr>
+            <th>Project Name</th>
+            <th>Description</th>
+            <th>Action</th>
+        </tr>
+
+        <tr th:each="p : ${projectList}">
+            <td th:text="${p.name}"></td>
+            <td th:text="${p.description}"></td>
+            <td>
+                <a class="delete"
+                   th:href="@{/projects/delete/{id}(id=${p.id})}"
+                   onclick="return confirm('Delete this project?')">
+                   Delete
+                </a>
+            </td>
+        </tr>
+    </table>
+
+</div>
+
+</body>
+</html>
